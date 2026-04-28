@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int d, m, y;
+    int days[] = {31,28,31,30,31,30,31,31,30,31,30,31};
+
+    cin >> d >> m >> y;
+
+    // Leap year
+    if ((y % 400 == 0) || (y % 4 == 0 && y % 100 != 0))
+        days[1] = 29;
+
+    if (m < 1 || m > 12 || d < 1 || d > days[m - 1]) {
+        cout << "Invalid Date";
+        return 0;
+    }
+
+    d++;
+
+    if (d > days[m - 1]) {
+        d = 1;
+        m++;
+    }
+
+    if (m > 12) {
+        m = 1;
+        y++;
+    }
+
+    cout << "Next Date: " << d << "/" << m << "/" << y;
+    return 0;
+}

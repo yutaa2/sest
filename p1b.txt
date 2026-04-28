@@ -1,0 +1,38 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+bool validPassword(const string& p) {
+    if (p.length() != 6) return false;
+    for (char ch : p)
+        if (!isalnum(ch)) return false;
+    return true;
+}
+
+bool validCommand(const string& cmd) {
+    return (cmd == "CheckStatus" ||
+            cmd == "Deposit" ||
+            cmd == "Withdrawal");
+}
+
+int main() {
+    string area, password, command;
+    int prefix, suffix;
+    bool valid = true;
+
+    cin >> area >> prefix >> suffix >> password >> command;
+
+    if (!(area.length() == 0 || area.length() == 3)) valid = false;
+    if (prefix < 200 || prefix > 999) valid = false;
+    if (suffix < 1000 || suffix > 9999) valid = false;
+    if (!validPassword(password)) valid = false;
+    if (!validCommand(command)) valid = false;
+
+    if (valid)
+        cout << "Valid Input";
+    else
+        cout << "Invalid Input";
+
+    return 0;
+}

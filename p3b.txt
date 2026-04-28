@@ -1,0 +1,16 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int age, credit, loan;
+    float income;
+
+    cin >> age >> income >> credit >> loan;
+
+    if (age >= 21 && age <= 60 && income >= 25000 && credit >= 700 && loan == 0)
+        cout << "Approved";
+    else
+        cout << "Rejected";   
+
+    return 0;
+}

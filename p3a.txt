@@ -1,0 +1,46 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string s;
+    int i = 0, digits = 0, dec = 0;
+
+    getline(cin, s);
+
+    if (s.empty() || s.back() != ' ') {
+        cout << "Invalid";
+        return 0;
+    }
+
+    if (s[i] == '+' || s[i] == '-') i++;
+
+    while (i < s.length() && isdigit(s[i])) {
+        digits++; i++;
+    }
+
+    if (digits == 0) {
+        cout << "Invalid";
+        return 0;
+    }
+
+    if (i < s.length() && s[i] == '.') {
+        i++;
+        while (i < s.length() && isdigit(s[i])) {
+            dec++; i++;
+        }
+        if (dec != 2) {
+            cout << "Invalid";
+            return 0;
+        }
+    }
+
+    if (i != s.length() - 1) {
+        cout << "Invalid";
+        return 0;
+    }
+
+    cout << "Valid";
+    return 0;
+}
